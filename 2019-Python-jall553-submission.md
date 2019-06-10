@@ -1,20 +1,13 @@
-* Authenticates against Login Server
-* Can view who is currently online
-* Public/Private KeyPair is generated
-* User can report connection info
-* User can send and receive broadcast to/from login server and other clients
-* User can send and receive ping checks to/from other users
-* Supports Emojis
-* Uses sqlite3 databases to store and update information
-* Defends against sql injection
-
 # **Index**
 In this day and age we put a lot of trust into certain parties to manage our data online, e.g. Social networks like Facebook, Twitter have central servers that are responsible for keeping our information secure. If these central servers were compromised and the wrong people had access to all the information stored within them, the consequences could be disastrous. Our objective is to design a peer to peer social network that circumvents this potential disaster of storing all our information in one place and having a rogue hacker gain access to it. We allow the client to chose precisely who he shares his data with and the added bonus of being able to sensor any content he does not want to see.
 # **System features**
-The developed system fits customer requirements in a multitude of ways. Firstly, the login server ensures that people can only access accounts if they have that particular account's credentials. Also the peer to peer communication without the necessity of a login server means that private information send across the platform is much more secure. I am using sqlite3 databases to store all necessary information and structuring it in a way so that sql injection is avoided. 
+The developed system fits customer requirements in a multitude of ways. Firstly, the login server ensures that people can only access accounts if they have that particular account's credentials. Also the peer to peer communication without the necessity of a login server means that private information send across the platform is much more secure. I am using sqlite3 databases to store all necessary information and structuring it in a way so that sql injection is avoided. The broadcast feature does not require the login server to function. The broadcast function cycles through the list of active users' respective IP addresses and transmits the broadcast directly through there. It also receives any broadcasts that are transmitted whilst the user is logged in. The user can also view whoever is online at that particular time.
 # **System implementation and architecture**
-The system requires the user to enter a username and password to have access to the client web page.
-# **Protocol discussion**
+The system requires the user to enter a username and password to have access to the client web page. The web app authenticates the credentials against the login server. The webapp then proceeds to create a public/private keypair for the user. The webapp then tests this key pairing against the login server. The webapp reports that the user is now online to the login server and the users status is changed to online. To send a broadcast the user enters the broadcast message. The webapp then signs the message and sends it to all other active users. To sign out, the user reports that they are now offline. 
 
+# **Protocol discussion**
+Peer to peer methods are ideal for this project as it gives the user a certain degree of autonomy over the management of personal information. The user can choose whether or not he wants to interact with a login server. It achieves a greater degree of privacy than a purely centralized social media network because of two primary reasons. Firstly if someone with access to the social network were to abuse it's trust in a decentralized system, the potential consequences are minimized. E.g. There are no more Mark Zuckerberg type scandals. Secondly if the central server becomes compromised, then the consequences for this are also minimized.
 # **Security of the network discussion**
+My particular client webapp design is quite vulnerable to attack. I store my password and username and in the cherrypy session so creating an API key and encrypting messages is the next step towards improving my web app security
 # **General discussion**
+The protocol was developed by examining the original brief and, in our allocated groups, listing all relevant APIs that we would need to include to implement all necessary features. This process was iterative and the whole class effectively contributed towards us getting our final protocol. Python is a very suitable tool for this particular project because it can be integrated with html via cherrypy and set up an interface that is ideal for our particular application. It can also interact with SQL databases and store information.
